@@ -1,0 +1,170 @@
+[gd_scene load_steps=12 format=3 uid="uid://game_scene"]
+
+[ext_resource type="Script" path="res://scripts/Player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/Weapon.gd" id="2_weapon"]
+[ext_resource type="Script" path="res://scripts/ZombieSpawner.gd" id="3_spawner"]
+[ext_resource type="Script" path="res://scripts/UI.gd" id="4_ui"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(100, 100)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ground"]
+albedo_color = Color(0.3, 0.35, 0.3, 1)
+roughness = 0.9
+
+[sub_resource type="CapsuleShape3D" id="Capsule_player"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="BoxMesh" id="Box_gun"]
+size = Vector3(0.1, 0.1, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="Mat_gun"]
+albedo_color = Color(0.2, 0.2, 0.2, 1)
+metallic = 0.8
+
+[sub_resource type="BoxMesh" id="Box_obstacle"]
+size = Vector3(3, 2, 3)
+
+[sub_resource type="StandardMaterial3D" id="Mat_obstacle"]
+albedo_color = Color(0.5, 0.4, 0.3, 1)
+
+[node name="Game" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707107, 0.5, -0.5, 0, 0.707107, 0.707107, 0.707107, -0.5, 0.5, 0, 15, 0)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 1.8
+shadow_enabled = true
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_ground")
+surface_material_override/0 = SubResource("Mat_ground")
+
+[node name="Obstacle1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, -8)
+mesh = SubResource("Box_obstacle")
+surface_material_override/0 = SubResource("Mat_obstacle")
+
+[node name="Obstacle2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1, 10)
+mesh = SubResource("Box_obstacle")
+surface_material_override/0 = SubResource("Mat_obstacle")
+
+[node name="Obstacle3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1, 12)
+mesh = SubResource("Box_obstacle")
+surface_material_override/0 = SubResource("Mat_obstacle")
+
+[node name="Player" type="CharacterBody3D" parent="." groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("Capsule_player")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+current = true
+fov = 75.0
+
+[node name="Weapon" type="Node3D" parent="Player/Camera3D"]
+script = ExtResource("2_weapon")
+
+[node name="GunMesh" type="MeshInstance3D" parent="Player/Camera3D/Weapon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.25, -0.5)
+mesh = SubResource("Box_gun")
+surface_material_override/0 = SubResource("Mat_gun")
+
+[node name="MuzzleFlash" type="OmniLight3D" parent="Player/Camera3D/Weapon"]
+visible = false
+light_color = Color(1, 0.8, 0.3, 1)
+light_energy = 5.0
+omni_range = 4.0
+
+[node name="RayCast3D" type="RayCast3D" parent="Player/Camera3D/Weapon"]
+target_position = Vector3(0, 0, -100)
+collision_mask = 2
+
+[node name="ZombieSpawner" type="Node3D" parent="."]
+script = ExtResource("3_spawner")
+
+[node name="SpawnTimer" type="Timer" parent="ZombieSpawner"]
+wait_time = 1.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+script = ExtResource("4_ui")
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 400.0
+offset_bottom = 70.0
+theme_override_font_sizes/font_size = 32
+text = "SCORE: 0"
+
+[node name="WaveLabel" type="Label" parent="UI"]
+offset_left = 30.0
+offset_top = 70.0
+offset_right = 400.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 28
+text = "WAVE 1"
+
+[node name="HealthBar" type="ProgressBar" parent="UI"]
+offset_left = 30.0
+offset_top = 120.0
+offset_right = 300.0
+offset_bottom = 150.0
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="AmmoLabel" type="Label" parent="UI"]
+offset_left = 30.0
+offset_top = 160.0
+offset_right = 400.0
+offset_bottom = 200.0
+theme_override_font_sizes/font_size = 28
+text = "30 / 90"
+
+[node name="GameOverPanel" type="Panel" parent="UI"]
+visible = false
+offset_left = 560.0
+offset_top = 340.0
+offset_right = 1360.0
+offset_bottom = 740.0
+
+[node name="GameOverLabel" type="Label" parent="UI/GameOverPanel"]
+offset_left = 250.0
+offset_top = 40.0
+offset_right = 550.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 48
+text = "GAME OVER"
+
+[node name="FinalScoreLabel" type="Label" parent="UI/GameOverPanel"]
+offset_left = 200.0
+offset_top = 140.0
+offset_right = 600.0
+offset_bottom = 180.0
+theme_override_font_sizes/font_size = 32
+text = "SCORE: 0"
+
+[node name="FinalKillsLabel" type="Label" parent="UI/GameOverPanel"]
+offset_left = 200.0
+offset_top = 190.0
+offset_right = 600.0
+offset_bottom = 230.0
+theme_override_font_sizes/font_size = 32
+text = "KILLS: 0"
+
+[node name="RestartButton" type="Button" parent="UI/GameOverPanel"]
+offset_left = 280.0
+offset_top = 280.0
+offset_right = 520.0
+offset_bottom = 350.0
+theme_override_font_sizes/font_size = 36
+text = "PLAY AGAIN"
+
+[connection signal="pressed" from="UI/GameOverPanel/RestartButton" to="UI" method="_on_restart_pressed"]

@@ -1,0 +1,15 @@
+78098b89c88a74ebe8c20117b8754620
+::res://::1797030699
+export_presets.cfg::TextFile::-1::1797030699::0::1::::<><><>0<>0<><>::
+::res://export/::1797030693
+::res://export/web/::1797030693
+::res://scenes/::1797030626
+Game.tscn::PackedScene::-1::1797030619::0::1::::<><><>0<>0<><>::res://scripts/Player.gd<>res://scripts/Weapon.gd<>res://scripts/ZombieSpawner.gd<>res://scripts/UI.gd
+Zombie.tscn::PackedScene::-1::1797030652::0::1::::<><><>0<>0<><>::res://scripts/Zombie.gd
+::res://scripts/::1797030695
+GameState.gd::GDScript::1901143202023301805::1797030555::0::1::::<>Node<><>0<>0<><>::
+Player.gd::GDScript::2213172074146119959::1797030564::0::1::::<>CharacterBody3D<><>0<>0<><>::
+UI.gd::GDScript::1321745885323982027::1797030689::0::1::::<>CanvasLayer<><>0<>0<><>::
+Weapon.gd::GDScript::1925908146660317475::1797030567::0::1::::<>Node3D<><>0<>0<><>::
+Zombie.gd::GDScript::1676807309968894707::1797030575::0::1::::<>CharacterBody3D<><>0<>0<><>::
+ZombieSpawner.gd::GDScript::2937981078839993151::1797030582::0::1::::<>Node3D<><>0<>0<><>::
